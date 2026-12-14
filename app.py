@@ -40,8 +40,21 @@ def xem_gio_hang():
 
 
 def thanh_toan(tien_khach_dua):
-    pass
+    """Trả về tiền thừa; trả về -1 nếu giỏ trống hoặc khách đưa không đủ."""
+    if not gio_hang:
+        return -1
+    phai_tra = xem_gio_hang() + PHI_DONG_GOI
+    if tien_khach_dua < phai_tra:
+        return -1
+    for ma_mon, so_luong in gio_hang.items():
+        tim_mon(ma_mon)["con_lai"] -= so_luong
+    gio_hang.clear()
+    return tien_khach_dua - phai_tra
 
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
+    them_vao_gio("M01", 2)
+    them_vao_gio("M03", 1)
+    print("Tổng tiền món:", xem_gio_hang())
+    print("Tiền thừa:", thanh_toan(100000))
