@@ -34,6 +34,15 @@ class TestCanteen(unittest.TestCase):
     def test_them_dung_bang_so_con_lai(self):
         self.assertTrue(app.them_vao_gio("M02", 5))     # biên: bằng 5 vẫn được
 
+    # --- Tính năng 2 ---
+    def test_xem_gio_trong(self):
+        self.assertEqual(app.xem_gio_hang(), 0)
+
+    def test_xem_gio_tinh_tong(self):
+        app.them_vao_gio("M01", 2)   # 30000
+        app.them_vao_gio("M03", 3)   # 15000
+        self.assertEqual(app.xem_gio_hang(), 45000)
+
 
 if __name__ == "__main__":
     unittest.main()
