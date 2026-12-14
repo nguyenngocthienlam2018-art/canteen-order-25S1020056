@@ -29,7 +29,14 @@ def them_vao_gio(ma_mon, so_luong):
 
 
 def xem_gio_hang():
-    pass
+    """In từng món trong giỏ, trả về tổng tiền (chưa gồm phí đóng gói)."""
+    tong = 0
+    for ma_mon, so_luong in gio_hang.items():
+        m = tim_mon(ma_mon)
+        thanh_tien = m["gia"] * so_luong
+        print(f"{m['ten']} x {so_luong} = {thanh_tien}")
+        tong += thanh_tien
+    return tong
 
 
 def thanh_toan(tien_khach_dua):
