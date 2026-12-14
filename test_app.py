@@ -43,6 +43,27 @@ class TestCanteen(unittest.TestCase):
         app.them_vao_gio("M03", 3)   # 15000
         self.assertEqual(app.xem_gio_hang(), 45000)
 
+    # --- Tính năng 3 ---
+    def test_thanh_toan_gio_trong(self):
+        self.assertEqual(app.thanh_toan(100000), -1)
+
+    def test_thanh_toan_thieu_tien_giu_nguyen(self):
+        app.them_vao_gio("M01", 2)
+        self.assertEqual(app.thanh_toan(30000), -1)
+        self.assertEqual(app.gio_hang, {"M01": 2})
+        self.assertEqual(app.mon[0]["con_lai"], 10)
+
+    def test_thanh_toan_thanh_cong(self):
+        app.them_vao_gio("M01", 2)
+        tien_thua = app.thanh_toan(50000)
+        self.assertEqual(tien_thua, 50000 - 30000 - app.PHI_DONG_GOI)
+        self.assertEqual(app.gio_hang, {})
+        self.assertEqual(app.mon[0]["con_lai"], 8)
+
+    def test_thanh_toan_vua_du_tien(self):
+        app.them_vao_gio("M03", 1)
+        self.assertEqual(app.thanh_toan(5000 + app.PHI_DONG_GOI), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
