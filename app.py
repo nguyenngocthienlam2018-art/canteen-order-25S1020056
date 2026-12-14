@@ -9,8 +9,23 @@ mon = [
 gio_hang = {}     # mã món -> số lượng trong giỏ
 
 
+def tim_mon(ma_mon):
+    """Trả về dict món có mã ma_mon, không có thì trả về None."""
+    for m in mon:
+        if m["ma"] == ma_mon:
+            return m
+    return None
+
+
 def them_vao_gio(ma_mon, so_luong):
-    pass
+    m = tim_mon(ma_mon)
+    if m is None or so_luong <= 0:
+        return False
+    so_luong_moi = gio_hang.get(ma_mon, 0) + so_luong
+    if so_luong_moi > m["con_lai"]:
+        return False
+    gio_hang[ma_mon] = so_luong_moi
+    return True
 
 
 def xem_gio_hang():
